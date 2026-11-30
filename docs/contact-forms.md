@@ -78,7 +78,7 @@ import Button from "@/components/Button.astro";
   />
   <Input label="Email" name="email" variant="email" maxlength={254} required />
   <Textarea label="Message" name="message" maxlength={5000} required />
-  <Button slot="submit" type="submit">
+  <Button element="button" slot="submit" type="submit">
     Send message
   </Button>
 </Form>

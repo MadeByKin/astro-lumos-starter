@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { HlsSizing } from "@/lib/media/hls";
+import { mergeStyle } from "@/utils/style.ts";
 import HlsButton from "./HlsButton.astro";
 type Head = Omit<HTMLAttributes<"div">, "src"> & {
   /** Set to `false` to omit the component. */
@@ -32,6 +33,7 @@ const {
   muted = false,
   lazy = "meta",
   class: className,
+  style,
   ...rest
 } = Astro.props;
 const aspect =
@@ -47,7 +49,7 @@ const aspect =
     <div
       {...rest}
       class:list={["hls-player_wrap", variant, className]}
-      style={`aspect-ratio: ${aspect};`}
+      style={mergeStyle(`aspect-ratio: ${aspect}`, style)}
       role="group"
       aria-label={label}
       data-hls-player-init

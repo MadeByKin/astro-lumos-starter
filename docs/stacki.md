@@ -4,7 +4,9 @@ Open the client project in Stacki as an existing Astro project. Components expos
 
 ## Style selector locks
 
-`.stacki/styles.json` locks `src/styles/patterns.css` and `src/styles/utilities.css`, matching the standard Lumos project. Stacki keeps every selector in those files through unused-style cleanup, including utilities that are not yet used on a page. The generator copies this tracked settings file into new projects; other local `.stacki` state, apps and publishing settings remain excluded.
+`.stacki/styles.json` locks `src/styles/patterns.css` and `src/styles/utilities.css`, matching the standard Lumos project. Stacki keeps every selector in those files through unused-style cleanup, including utilities that are not yet used on a page. Stacki places new page styles in `src/styles/global.css` and new component styles in a global style tag under the components layer.
+
+The generator includes the Lumos audit rules, component insertion presets, component canvas and variable settings. Its video presets use the starter’s HLS components. Keep roles, member identities and publishing settings local to each project. The [upstream role example](stacki-roles.example.json) shows the 1.0.5 component rules. Its default role is admin. Configure the default, members and client permissions for the intended team before applying it.
 
 “Locked” means explicitly protected by this configuration. “Can’t tell” means Stacki cannot prove a selector is unused and will preserve it too. Even locked stylesheets may still appear under “Can’t tell”: the installed Stacki analyser only changes a proven-unused verdict to “Locked”; an uncertain verdict takes priority. This was confirmed in the installed editor after adding the locks. The HLS helper fetches playlist text for metadata and uses `textContent` for labels; it does not insert playlist text as HTML. A warning connecting that fetch to the slot-rendering wrappers is a conservative analysis result, not evidence of HTML injection. Adding explicit locks does not remove that warning.
 

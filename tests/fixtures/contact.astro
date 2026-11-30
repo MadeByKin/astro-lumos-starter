@@ -15,27 +15,32 @@ import Button from "@/components/Button.astro";
         <Input label="Name" name="name" required />
         <Input label="Email" name="email" variant="email" required />
         <Textarea label="Message" name="message" required />
-        <Button slot="submit" type="submit">
+        <Button element="button" slot="submit" type="submit">
           Send message
         </Button>
       </Form>
       <Form name="generic-test">
         <Input label="Name" name="name" />
-        <Button type="submit">Submit</Button>
+        <Button element="button" type="submit">
+          Submit
+        </Button>
       </Form>
       <Form name="search-test" action="/next" method="get">
         <Input label="Search term" name="q" />
-        <Button type="submit">Search</Button>
+        <Button element="button" type="submit">
+          Search
+        </Button>
       </Form>
       <dialog id="dialog-form-test">
         <Form name="dialog-test" method="dialog">
-          <Button type="submit" value="done">
+          <Button element="button" type="submit" value="done">
             Done
           </Button>
         </Form>
       </dialog>
       <Form name="submitter-test" action="/form-service">
         <Button
+          element="button"
           type="submit"
           name="intent"
           value="save"

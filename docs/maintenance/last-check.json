@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-11-14T21:39:08.026Z",
-  "baselineVersion": "1.0.4",
-  "baselineCommit": "43e4d5290fd7fa5165e2118689e680971624f0cb",
-  "upstreamVersion": "1.0.4",
-  "upstreamCommit": "43e4d5290fd7fa5165e2118689e680971624f0cb",
+  "checkedAt": "2026-11-30T10:24:54.519Z",
+  "baselineVersion": "1.0.5",
+  "baselineCommit": "bbe33fd0a364801a551d69897b8c737d964ee036",
+  "upstreamVersion": "1.0.5",
+  "upstreamCommit": "bbe33fd0a364801a551d69897b8c737d964ee036",
   "updateAvailable": false,
   "changed": [],
   "removed": [],
   "documentation": "https://lumosframework.com/docs/",
-  "comparison": "https://github.com/lumosframework/lumos-for-astro/compare/43e4d5290fd7fa5165e2118689e680971624f0cb...43e4d5290fd7fa5165e2118689e680971624f0cb",
+  "comparison": "https://github.com/lumosframework/lumos-for-astro/compare/bbe33fd0a364801a551d69897b8c737d964ee036...bbe33fd0a364801a551d69897b8c737d964ee036",
   "scope": "Upstream source check only. Read current docs/release notes and use the maintenance workflow before applying any changes."
 }

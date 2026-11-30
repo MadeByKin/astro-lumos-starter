@@ -18,15 +18,16 @@ type Props = SeoProps & {
    * first section starts underneath it. Give that section
    * `paddingTop="navoverlap"` to clear the bar.
    */
-  overlap?: boolean;
+  navOverlap?: boolean;
   /** Explicit viewport animation for this page. */
   pageTransition?: "fade" | "slide" | "none";
 };
 
 const {
   theme = "inherit",
-  overlap = false,
+  navOverlap = false,
   pageTransition = "fade",
+  schemaType = "WebPage",
   ...seo
 } = Astro.props;
 const animation =
@@ -48,14 +49,14 @@ const animation =
     {import.meta.env.DEV && <script is:inline>
       window.__astroLumosHeadAt ??= performance.now();
     </script>}
-    <BaseHead {...seo} />
+    <BaseHead {...seo} schemaType={schemaType} />
     <ClientRouter />
     <slot name="head" />
   </head>
   <body>
     <SiteRuntime />
     <SkipLink />
-    <Nav overlap={overlap} />
+    <Nav navOverlap={navOverlap} />
     <main id="main" tabindex="-1" data-page-transition={pageTransition}>
       <slot />
     </main>

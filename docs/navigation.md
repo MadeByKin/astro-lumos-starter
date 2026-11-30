@@ -13,8 +13,9 @@ In `src/layouts/BaseLayout.astro`, change the destructured prop default:
 ```ts
 const {
   theme = "inherit",
-  overlap = false,
+  navOverlap = false,
   pageTransition = "slide", // "fade", "slide" or "none"
+  schemaType = "WebPage",
   ...seo
 } = Astro.props;
 ```

@@ -1,6 +1,8 @@
 import {
   cp,
   mkdir,
+  readdir,
+  symlink,
   readFile,
   writeFile,
   access,
@@ -55,13 +57,27 @@ if (
   throw new Error(
     "Site must be a public HTTPS origin without credentials, path, query or hash",
   );
+const skillsDirectory = ".agents/skills";
+const mirrorsDirectory = ".claude/skills";
+const skillNames = (
+  await readdir(path.join(source, skillsDirectory), { withFileTypes: true })
+)
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+const extraMirrors = (
+  await readdir(path.join(source, mirrorsDirectory))
+).filter((name) => !skillNames.includes(name));
 const entries = [
-  ".agents/skills",
-  ".claude/skills",
+  skillsDirectory,
+  ...extraMirrors.map((name) => path.join(mirrorsDirectory, name)),
   ".gitignore",
   ".prettierignore",
   ".prettierrc",
+  ".stacki/audits.json",
+  ".stacki/component-canvas.json",
+  ".stacki/components.json",
   ".stacki/styles.json",
+  ".stacki/variables.json",
   "AGENTS.md",
   "CLAUDE.md",
   "LUMOS.md",
@@ -123,6 +139,22 @@ try {
         ].includes(basename);
       },
     });
+  }
+  // Build the Claude mirrors from the canonical skills even on Git checkouts
+  // where Windows materializes a directory symlink as a plain text file.
+  const skills = path.join(target, skillsDirectory);
+  const mirrors = path.join(target, mirrorsDirectory);
+  await mkdir(mirrors, { recursive: true });
+  for (const name of skillNames) {
+    const skill = path.join(skills, name);
+    const mirror = path.join(mirrors, name);
+    try {
+      await symlink(path.relative(mirrors, skill), mirror, "dir");
+    } catch (error) {
+      if (!["EPERM", "EACCES", "ENOTSUP", "ENOSYS"].includes(error.code))
+        throw error;
+      await cp(skill, mirror, { recursive: true });
+    }
   }
   const pkg = JSON.parse(
     await readFile(path.join(target, "package.json"), "utf8"),

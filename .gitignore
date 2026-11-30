@@ -31,7 +31,11 @@ pnpm-debug.log*
 
 # editor state and verification output
 .stacki/*
+!.stacki/audits.json
+!.stacki/component-canvas.json
+!.stacki/components.json
 !.stacki/styles.json
+!.stacki/variables.json
 .webflow/
 studio/
 output/

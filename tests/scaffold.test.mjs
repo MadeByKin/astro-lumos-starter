@@ -51,22 +51,28 @@ test("scaffolding copies a clean project and refuses existing or recursive desti
     assert.equal(pkg.scripts.deploy, "npm run build && wrangler deploy");
     assert.ok(pkg.devDependencies.wrangler);
     await access(path.join(target, "docs/cloudflare.md"));
-    assert.deepEqual(await readdir(path.join(target, ".stacki")), [
+    const editorFiles = await readdir(path.join(target, ".stacki"));
+    assert.deepEqual(editorFiles.sort(), [
+      "audits.json",
+      "component-canvas.json",
+      "components.json",
       "styles.json",
+      "variables.json",
     ]);
-    assert.deepEqual(
-      JSON.parse(
-        await readFile(path.join(target, ".stacki/styles.json"), "utf8"),
-      ),
-      {
-        version: 1,
-        keep: [],
-        lockedStylesheets: [
-          "src/styles/patterns.css",
-          "src/styles/utilities.css",
-        ],
-      },
+    const styles = JSON.parse(
+      await readFile(path.join(target, ".stacki/styles.json"), "utf8"),
     );
+    assert.deepEqual(styles.lockedStylesheets, [
+      "src/styles/patterns.css",
+      "src/styles/utilities.css",
+    ]);
+    assert.equal(styles.newStyleLocations.page.file, "src/styles/global.css");
+    const presets = JSON.parse(
+      await readFile(path.join(target, ".stacki/components.json"), "utf8"),
+    );
+    for (const component of Object.keys(presets.components)) {
+      await access(path.join(target, component));
+    }
 
     await access(path.join(target, "src/components/media/HlsPlayer.astro"));
     await access(path.join(target, "src/components/media/HlsBackground.astro"));

@@ -43,3 +43,7 @@ Vite reported a chunk-size warning for dynamically loaded HLS.js. The Bunny upda
 - In installed Stacki 1.4.3, a generated project saved a heading prop change, duplicated and removed the heading, created a route and saved inserted content visible in interactive preview. The saved route exposed a placement issue on empty pages. Nesting the component inside BaseLayout in the source corrected the preview. [Stacki page guidance](stacki.md#check-inside-your-installed-editor)
 
 Live Cloudflare publishing, Turnstile verification, email delivery and physical iPhone fullscreen were outside this local audit.
+
+## Lumos 1.0.5 — 30 November 2026
+
+See the [integration and visual review](maintenance/1.0.5-review.md) for the current framework baseline, browser coverage and Stacki verification.
